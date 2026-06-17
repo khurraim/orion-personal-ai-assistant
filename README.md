@@ -35,7 +35,8 @@ added by **dropping a single Python file into `tools/`**; no wiring required.
 | **Speech-to-text** | Google Web Speech via `SpeechRecognition` (online, no key). |
 | **Reasoning / routing** | DeepSeek (`deepseek/deepseek-r1-0528`) over OpenRouter chooses the tool + arguments for any command. |
 | **Text-to-speech** | Offline Windows SAPI5 via `pyttsx3`. |
-| **Tools** | Auto-discovered from `tools/*.py`. Ships with `open_youtube`, `news`, `ram_usage`. |
+| **Tools** | Auto-discovered from `tools/*.py`. Ships with `open_youtube`, `play_video` (local), `news`, `ram_usage`, `list_folder`, `find_file` (read-only filesystem). |
+| **Acknowledgement** | Speaks "Yes sir / Right away sir" the instant a command is heard (configurable via `ACK_PHRASES`). |
 | **Persistence** | SQLite (`orion.db`) stores every message and tool run. |
 | **UI** | Native desktop window (`pywebview`) showing a live HUD; system-tray background presence. |
 | **Resilience** | If no API key / no network, a keyword fallback router still drives the built-in tools. |
@@ -149,9 +150,11 @@ O.R.I.O.N/
 │   ├── bus.py          # thread-safe pub/sub event bus → SSE
 │   └── desktop.py      # native window (pywebview) + system tray + wake-to-front
 ├── tools/              # ← DROP A .py FILE HERE TO ADD A CAPABILITY
-│   ├── open_youtube.py
+│   ├── open_youtube.py # play a video on YouTube (online)
+│   ├── play_video.py   # find & play a LOCAL video from the drive by keywords
 │   ├── news.py
-│   └── ram_usage.py
+│   ├── ram_usage.py
+│   └── files.py        # read-only: list_folder + find_file
 └── web/                # the HUD (served at /)
     ├── index.html
     ├── hud.css         # implements design.md
@@ -238,7 +241,7 @@ Served by Flask at `http://127.0.0.1:5000`.
 | GET | `/events` | **Server-Sent Events** stream (see below). |
 
 **SSE event types** (`{type, data, ts}`): `snapshot` (initial state+tools+history),
-`state`, `telemetry`, `transcript`, `tool_run` (`status: start|done`), `news`, `wake`, `log`.
+`state`, `telemetry`, `transcript`, `tool_run` (`status: start|done`), `news`, `files`, `wake`, `log`.
 The HUD (`web/hud.js`) is purely a consumer of these events.
 
 ---

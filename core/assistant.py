@@ -11,6 +11,7 @@ Threads
 Commands can also be injected from the HUD (typed) via submit_command().
 """
 import queue
+import random
 import threading
 import time
 
@@ -105,6 +106,13 @@ def process_command(text: str, source: str = "voice") -> None:
 
     db.log_message("user", text, source)
     bus.publish("transcript", {"role": "user", "text": text, "source": source})
+
+    # Immediate spoken acknowledgement so the user knows the command landed,
+    # before the (slower) reasoning step runs.
+    if config.ACK_ENABLED and config.ACK_PHRASES:
+        ack = random.choice(config.ACK_PHRASES)
+        bus.publish("state", {**get_state(), "status": "ACK"})
+        tts.speak(ack)
 
     set_status("THINKING")
     decision = llm.route(text)

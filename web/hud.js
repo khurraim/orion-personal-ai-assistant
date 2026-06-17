@@ -16,6 +16,7 @@
     comms: $("comms"), activity: $("activity"), intel: $("intel"), syslog: $("syslog"),
     cmdInput: $("cmd-input"), sendBtn: $("send-btn"), micBtn: $("mic-btn"), micLabel: $("mic-label"),
     crossV: $("cross-v"), crossH: $("cross-h"), coreStage: $("core-stage"),
+    files: $("files"), filesTitle: $("files-title"),
   };
 
   // ---- segmented bars ----
@@ -132,6 +133,37 @@
     });
   }
 
+  // ---- file system panel (read-only) ----
+  function renderFiles(d) {
+    const items = d.items || [];
+    el.filesTitle.textContent = d.mode === "find" ? "FIND" : "LIST";
+    el.files.innerHTML = "";
+    if (d.mode === "find") {
+      const h = document.createElement("div");
+      h.className = "files-path";
+      h.textContent = `▸ ${d.count} match(es) for "${d.title}"`;
+      el.files.appendChild(h);
+    } else {
+      const h = document.createElement("div");
+      h.className = "files-path";
+      h.textContent = `▸ ${esc(d.title)} — ${d.count} item(s)`;
+      el.files.appendChild(h);
+    }
+    if (!items.length) { el.files.innerHTML += '<div class="empty">EMPTY</div>'; return; }
+    items.forEach((it) => {
+      const isDir = it.type === "folder";
+      const div = document.createElement("div");
+      div.className = "file-item" + (isDir ? " dir" : "");
+      const meta = d.mode === "find"
+        ? `<span class="f-path">${esc(it.path)}</span>`
+        : `<span class="f-size">${esc(it.size || "")}</span>`;
+      div.innerHTML =
+        `<span class="f-icon">${isDir ? "▣" : "▫"}</span>` +
+        `<span class="f-name" title="${esc(it.path)}">${esc(it.name)}</span>` + meta;
+      el.files.appendChild(div);
+    });
+  }
+
   // ---- system log ----
   function log(message, level = "info") {
     const div = document.createElement("div");
@@ -205,6 +237,7 @@
       case "transcript": addMessage(d.role, d.text, d.source); break;
       case "tool_run": addActivity(d); break;
       case "news": renderIntel(d); break;
+      case "files": renderFiles(d); break;
       case "wake": log(`◈ wake detected: "${d.text}"`); break;
       case "log": log(d.message, d.level || "info"); break;
     }

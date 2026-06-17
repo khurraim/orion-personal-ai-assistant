@@ -46,8 +46,9 @@ def _first_video(query: str) -> "tuple[str | None, str | None]":
 
 @tool(
     name="open_youtube",
-    description="Open and play a YouTube video for a topic, song, or title. Use "
-                "whenever the user wants to watch, play, or open something on YouTube.",
+    description="Open and play a video on YouTube (online) for a topic, song, or title. "
+                "Use when the user wants to watch something on YouTube or online — NOT a "
+                "file saved on their own computer (use play_video for local files).",
     parameters={"query": "What to search for on YouTube (song, topic, or video title)"},
     examples=[
         "play lofi hip hop on youtube",

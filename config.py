@@ -38,6 +38,14 @@ PHRASE_TIME_LIMIT = int(os.getenv("PHRASE_TIME_LIMIT", "8"))
 TTS_RATE = int(os.getenv("TTS_RATE", "178"))
 TTS_VOICE = os.getenv("TTS_VOICE", "").strip()
 
+# Spoken acknowledgement said the instant a command is received (before the
+# slower reasoning step), so you know ORION heard you.
+ACK_ENABLED = _bool("ACK_ENABLED", True)
+ACK_PHRASES = [p.strip() for p in os.getenv(
+    "ACK_PHRASES",
+    "Yes sir,Yes my lord,Yes Sire,Right away sir,At once sir,As you wish sir",
+).split(",") if p.strip()]
+
 # --- Server / UI -----------------------------------------------------------
 HOST = os.getenv("ORION_HOST", "127.0.0.1")
 PORT = int(os.getenv("ORION_PORT", "5000"))
