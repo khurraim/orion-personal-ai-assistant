@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORION // TACTICAL INTERFACE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/hud.css" />
+</head>
+<body>
+  <!-- ambient layers -->
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">◈</div>
+      <div class="brand-text">
+        <h1>ORION</h1>
+        <span class="brand-sub">OPERATIONAL RESPONSIVE INTELLIGENCE &amp; OPTIMIZATION NETWORK</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="readout">
+        <span class="readout-label">REASONING CORE</span>
+        <span class="readout-value" id="model-name">—</span>
+      </div>
+      <div class="readout">
+        <span class="readout-label">LINK</span>
+        <span class="readout-value"><i class="dot" id="online-dot"></i><span id="online-text">—</span></span>
+      </div>
+      <div class="readout">
+        <span class="readout-label">T+</span>
+        <span class="readout-value" id="clock">00:00:00</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ MAIN GRID ============ -->
+  <main class="grid">
+
+    <!-- LEFT COLUMN -->
+    <section class="col col-left">
+      <div class="panel">
+        <div class="panel-head"><span class="sec-id">SEC_01 // SYSTEM TELEMETRY</span><span class="live">LIVE</span></div>
+        <div class="panel-body">
+          <div class="gauge">
+            <div class="gauge-top"><span class="gauge-label">MEMORY</span><span class="gauge-pct glow" id="ram-pct">--%</span></div>
+            <div class="segbar" id="ram-bar"></div>
+            <div class="gauge-detail" id="ram-detail">-- / -- GB</div>
+          </div>
+          <div class="gauge">
+            <div class="gauge-top"><span class="gauge-label">CPU LOAD</span><span class="gauge-pct glow-blue" id="cpu-pct">--%</span></div>
+            <div class="segbar segbar-blue" id="cpu-bar"></div>
+            <div class="gauge-detail" id="cpu-detail">PROCESSOR ACTIVITY</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel grow">
+        <div class="panel-head"><span class="sec-id">SEC_02 // TOOL REGISTRY</span><span class="live" id="tool-count">0</span></div>
+        <div class="panel-body scroll" id="tool-list"></div>
+      </div>
+    </section>
+
+    <!-- CENTER COLUMN -->
+    <section class="col col-center">
+      <div class="panel core-panel">
+        <div class="panel-head"><span class="sec-id">SEC_00 // CORE</span><span class="status-chip" id="status-chip">BOOTING<i class="cursor"></i></span></div>
+        <div class="core-stage" id="core-stage">
+          <!-- corner brackets -->
+          <span class="bracket tl"></span><span class="bracket tr"></span>
+          <span class="bracket bl"></span><span class="bracket br"></span>
+          <!-- cursor crosshair -->
+          <span class="cross-v" id="cross-v"></span>
+          <span class="cross-h" id="cross-h"></span>
+          <!-- reactor -->
+          <div class="reactor" id="reactor">
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="ring ring-3"></div>
+            <div class="core-orb"></div>
+            <div class="core-status" id="core-status">IDLE</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel grow">
+        <div class="panel-head"><span class="sec-id">SEC_03 // COMMS LOG</span><span class="live">DUPLEX</span></div>
+        <div class="panel-body scroll comms" id="comms"></div>
+        <div class="cmd-bar">
+          <button class="mic-btn" id="mic-btn" title="Toggle voice input">
+            <span class="mic-icon">●</span><span id="mic-label">MIC</span>
+          </button>
+          <input id="cmd-input" class="cmd-input" type="text" autocomplete="off"
+                 placeholder="TYPE A COMMAND OR SAY 'ORION ...'" />
+          <button class="send-btn" id="send-btn">TRANSMIT</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN -->
+    <section class="col col-right">
+      <div class="panel">
+        <div class="panel-head"><span class="sec-id">SEC_04 // ACTIVITY</span><span class="live">EXEC</span></div>
+        <div class="panel-body scroll" id="activity"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><span class="sec-id">SEC_05 // INTEL FEED</span><span class="live">RSS</span></div>
+        <div class="panel-body scroll" id="intel"><div class="empty">NO INTEL</div></div>
+      </div>
+
+      <div class="panel grow">
+        <div class="panel-head"><span class="sec-id">SEC_06 // SYSTEM LOG</span><span class="live">SYS</span></div>
+        <div class="panel-body scroll syslog" id="syslog"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/hud.js"></script>
+</body>
+</html>

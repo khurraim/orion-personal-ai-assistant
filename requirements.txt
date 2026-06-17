@@ -1,0 +1,18 @@
+# ORION — Operational Responsive Intelligence & Optimization Network
+# Python 3.10+  (tested on 3.13)
+
+flask>=3.0.0            # HUD web server + Server-Sent-Events stream
+python-dotenv>=1.0.0    # load .env configuration
+requests>=2.31.0        # OpenRouter / DeepSeek + tool HTTP calls
+SpeechRecognition>=3.10.0   # microphone capture + Google Web Speech STT
+PyAudio>=0.2.14         # microphone backend for SpeechRecognition (Windows: see README if install fails)
+pyttsx3>=2.90           # offline text-to-speech (Windows SAPI5)
+psutil>=5.9.0           # system telemetry (RAM / CPU)
+feedparser>=6.0.0       # news tool (Google News RSS, no API key required)
+
+# --- Desktop app (native window + tray + boot auto-start) ------------------
+pywebview>=5.0          # native desktop window wrapping the HUD
+pystray>=0.19           # system-tray icon (background presence)
+pillow>=10.0            # tray icon rendering (pystray dependency)
+pywin32>=306            # Startup-folder shortcut for auto-start (Windows)
+
