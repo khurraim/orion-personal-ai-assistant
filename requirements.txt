@@ -9,6 +9,7 @@ PyAudio>=0.2.14         # microphone backend for SpeechRecognition (Windows: see
 pyttsx3>=2.90           # offline text-to-speech (Windows SAPI5)
 psutil>=5.9.0           # system telemetry (RAM / CPU)
 feedparser>=6.0.0       # news tool (Google News RSS, no API key required)
+beautifulsoup4>=4.12.0  # PSX tool (parses the dps.psx.com.pk data portal)
 
 # --- Desktop app (native window + tray + boot auto-start) ------------------
 pywebview>=5.0          # native desktop window wrapping the HUD

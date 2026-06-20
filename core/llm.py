@@ -46,6 +46,8 @@ def _tools_block() -> str:
 
 def _strip_reasoning(text: str) -> str:
     # DeepSeek R1 may emit <think>...</think> before the answer.
+    if not text:
+        return ""
     return re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL).strip()
 
 
@@ -144,9 +146,15 @@ def route(command: str) -> dict:
         )
         resp.raise_for_status()
         data = resp.json()
-        content = data["choices"][0]["message"]["content"]
+        message = data["choices"][0]["message"]
+        # R1 sometimes returns content=null with the text in "reasoning".
+        content = message.get("content") or message.get("reasoning") or ""
     except Exception as exc:  # noqa: BLE001
         bus.log(f"LLM request failed ({exc}); using keyword fallback.", level="warn")
+        return fallback_route(command)
+
+    if not content.strip():
+        bus.log("LLM returned an empty response; using keyword fallback.", level="warn")
         return fallback_route(command)
 
     obj = _extract_json(content)
